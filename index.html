@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heap Memory Visualizer</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Header -->
+    <div class="header">
+      <h1>Heap Memory Visualizer</h1>
+      <span>Fibonacci Buddy System</span>
+    </div>
+    <p class="subheader">
+      1024 unit heap · linked list · <span id="node-count">1</span> nodes
+    </p>
+
+    <!-- Body -->
+    <div class="body-grid">
+
+      <!-- Left Column -->
+      <div>
+
+        <!-- Stat Cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">TOTAL</div>
+            <div class="stat-value" id="stat-total">1024</div>
+            <div class="stat-unit">units</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">ALLOCATED</div>
+            <div class="stat-value" id="stat-allocated">0</div>
+            <div class="stat-unit" id="stat-allocated-pct">units · 0%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">FREE</div>
+            <div class="stat-value" id="stat-free">1024</div>
+            <div class="stat-unit">units</div>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-bar"></div>
+        </div>
+
+        <!-- Block Map -->
+        <div class="card">
+          <div class="card-label">BLOCK MAP</div>
+          <div id="block-map"></div>
+          <div id="legend"></div>
+        </div>
+
+        <!-- System Log -->
+        <div class="log-card">
+          <div class="card-label">SYSTEM LOG</div>
+          <div id="log-entries"></div>
+        </div>
+
+      </div>
+
+      <!-- Right Sidebar -->
+      <div class="sidebar">
+
+        <!-- Allocate -->
+        <div class="sidebar-card">
+          <div class="sidebar-label">ALLOCATE</div>
+          <input type="text"   id="input-process" placeholder="process name" />
+          <input type="number" id="input-size"    placeholder="size (1 – 1024)" min="1" max="1024" style="margin-bottom:12px" />
+          <button class="btn-primary" onclick="handleAllocate()">Allocate</button>
+        </div>
+
+        <!-- Free -->
+        <div class="sidebar-card">
+          <div class="sidebar-label">FREE</div>
+          <input type="text" id="input-free" placeholder="process name" style="margin-bottom:12px" />
+          <button class="btn-danger" onclick="handleFree()">Free process</button>
+        </div>
+
+        <!-- Reset -->
+        <button class="btn-ghost" onclick="handleReset()">Reset heap</button>
+
+        <!-- Info -->
+        <div class="sidebar-card">
+          <div class="sidebar-label">HOW IT WORKS</div>
+          <div class="info-row"><div class="info-key">Heap size</div>   <div class="info-val">1024 units (2¹⁰)</div></div>
+          <div class="info-row"><div class="info-key">Block sizes</div> <div class="info-val">Fibonacci: 1·2·3·5·8···987·1024</div></div>
+          <div class="info-row"><div class="info-key">Allocation</div>  <div class="info-val">Smallest Fibonacci ≥ request; splits recursively</div></div>
+          <div class="info-row"><div class="info-key">Free</div>        <div class="info-val">By process name; buddies auto-merge</div></div>
+          <div class="info-row"><div class="info-key">Structure</div>   <div class="info-val">Singly linked list of MemNode objects</div></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts (order matters!) -->
+  <script src="js/constants.js"></script>
+  <script src="js/memory.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

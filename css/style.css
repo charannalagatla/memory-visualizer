@@ -1,0 +1,177 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: #f7f6f3;
+  font-family: 'Georgia', serif;
+  padding: 40px 32px;
+  color: #1a1a1a;
+}
+
+/* ── Inputs ── */
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #d4d0c8;
+  background: #fff;
+  border-radius: 4px;
+  font-size: 13px;
+  font-family: 'Courier New', monospace;
+  color: #1a1a1a;
+  outline: none;
+  transition: border 0.15s;
+  display: block;
+  margin-bottom: 8px;
+}
+input:focus { border-color: #888; }
+
+/* ── Buttons ── */
+button { cursor: pointer; font-family: 'Georgia', serif; transition: all 0.15s; }
+
+.btn-primary {
+  background: #1a1a1a; color: #f7f6f3;
+  border: none; padding: 9px 16px;
+  border-radius: 4px; font-size: 13px;
+  width: 100%; letter-spacing: 0.3px;
+}
+.btn-primary:hover { background: #333; }
+
+.btn-danger {
+  background: #fff; color: #c0392b;
+  border: 1px solid #c0392b;
+  padding: 9px 16px; border-radius: 4px;
+  font-size: 13px; width: 100%;
+}
+.btn-danger:hover { background: #fff5f5; }
+
+.btn-ghost {
+  background: transparent; color: #888;
+  border: 1px solid #d4d0c8;
+  padding: 9px 16px; border-radius: 4px;
+  font-size: 13px; width: 100%;
+}
+.btn-ghost:hover { border-color: #888; color: #555; }
+
+/* ── Layout ── */
+.container { max-width: 960px; margin: 0 auto; }
+
+/* Header */
+.header {
+  border-bottom: 2px solid #1a1a1a;
+  padding-bottom: 12px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+.header h1 { font-size: 22px; font-weight: normal; letter-spacing: -0.3px; }
+.header span { font-size: 12px; color: #888; font-family: 'Courier New', monospace; letter-spacing: 0.5px; }
+.subheader { font-size: 13px; color: #666; font-family: 'Courier New', monospace; margin-bottom: 36px; }
+
+/* Body grid */
+.body-grid {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 28px;
+}
+
+/* Stat cards */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.stat-card {
+  background: #fff;
+  border: 1px solid #d4d0c8;
+  border-radius: 4px;
+  padding: 14px 16px;
+}
+.stat-label { font-size: 11px; color: #888; letter-spacing: 0.5px; margin-bottom: 6px; font-family: 'Courier New', monospace; }
+.stat-value { font-size: 20px; color: #1a1a1a; }
+.stat-unit  { font-size: 11px; color: #aaa; font-family: 'Courier New', monospace; margin-top: 2px; }
+
+/* Progress bar */
+.progress-track {
+  height: 3px;
+  background: #e8e5de;
+  border-radius: 2px;
+  margin-bottom: 24px;
+}
+.progress-fill {
+  height: 100%;
+  background: #1a1a1a;
+  border-radius: 2px;
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+/* Block map */
+.card {
+  background: #fff;
+  border: 1px solid #d4d0c8;
+  border-radius: 4px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.card-label {
+  font-size: 11px; color: #888;
+  letter-spacing: 0.5px;
+  font-family: 'Courier New', monospace;
+  margin-bottom: 14px;
+}
+#block-map {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  align-items: flex-end;
+}
+.block-cell:hover { opacity: 0.85; }
+
+/* Legend */
+#legend {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #e8e5de;
+  display: none;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Log */
+.log-card {
+  background: #fff;
+  border: 1px solid #d4d0c8;
+  border-radius: 4px;
+  padding: 16px;
+}
+#log-entries {
+  max-height: 140px;
+  overflow-y: auto;
+}
+
+/* Right sidebar */
+.sidebar { display: flex; flex-direction: column; gap: 16px; }
+.sidebar-card {
+  background: #fff;
+  border: 1px solid #d4d0c8;
+  border-radius: 4px;
+  padding: 18px;
+}
+.sidebar-label {
+  font-size: 11px; color: #888;
+  letter-spacing: 0.5px;
+  font-family: 'Courier New', monospace;
+  margin-bottom: 14px;
+}
+
+/* Info rows */
+.info-row { margin-bottom: 10px; }
+.info-key { font-size: 11px; color: #aaa; font-family: 'Courier New', monospace; }
+.info-val { font-size: 12px; color: #555; font-family: 'Courier New', monospace; line-height: 1.5; margin-top: 2px; }
